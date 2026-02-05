@@ -1,0 +1,21 @@
+services:
+  zen-focus-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_SUPABASE_URL=https://xweeptmbycbwnmhlywgo.supabase.co
+        - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh3ZWVwdG1ieWNid25taGx5d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNTM5MDUsImV4cCI6MjA4NTgyOTkwNX0.t4qpTiqnOhYCA7POdUIjBj7rCXuCHZBIzF0ZHz5z9UA
+    container_name: zen-focus-app
+    ports:
+      - "3001:3000"
+    environment:
+      - NEXT_PUBLIC_SUPABASE_URL=https://xweeptmbycbwnmhlywgo.supabase.co
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh3ZWVwdG1ieWNid25taGx5d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNTM5MDUsImV4cCI6MjA4NTgyOTkwNX0.t4qpTiqnOhYCA7POdUIjBj7rCXuCHZBIzF0ZHz5z9UA
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
